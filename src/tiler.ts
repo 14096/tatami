@@ -254,6 +254,7 @@ export class Tiler {
       win.connect("workspace-changed", () => this._queueLayout()),
       win.connect("notify::minimized", () => this._queueLayout()),
       win.connect("notify::title", () => this._queueLayout()),
+      win.connect("size-changed", () => this._queueLayout()),
     ];
     this._windows.set(id, record);
     this._setFloating(record, floating);

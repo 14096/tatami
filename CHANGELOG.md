@@ -4,7 +4,11 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.1.1] - 2027-01-01
+
+### Fixed
+
+- New windows fill available space.
 
 ## [0.1.0] - 2027-01-01
 
