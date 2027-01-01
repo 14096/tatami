@@ -1,0 +1,11 @@
+.tatami-tab {
+    background-color: #2e2e32;
+    color: #c0bfbc;
+    border: 1px solid #1d1d20;
+    padding: 0 8px;
+}
+
+.tatami-tab-active {
+    background-color: #3584e4;
+    color: #ffffff;
+}

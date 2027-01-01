@@ -1,0 +1,9 @@
+{
+  "uuid": "tatami@14096.github.io",
+  "name": "Tatami",
+  "description": "Tiled windows for GNOME",
+  "shell-version": ["51"],
+  "settings-schema": "org.gnome.shell.extensions.tatami",
+  "version-name": "0.1.0",
+  "url": "https://github.com/14096/tatami"
+}

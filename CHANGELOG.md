@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented here. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2027-01-01
+
+First release
+
+### Added
+
+- Sway-style tiling with horizontal, vertical, tabbed and stacked layouts that can be nested.
+- Keyboard focus, move and resize, across monitors too.
+- Floating windows, fullscreen and focusing the parent container.
+- Swapping windows by dragging, and resizing them with the mouse.

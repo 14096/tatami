@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.tatami" path="/org/gnome/shell/extensions/tatami/">
+    <key name="tiling-enabled" type="b">
+      <default>true</default>
+    </key>
+    <key name="inner-gap" type="i">
+      <default>40</default>
+    </key>
+    <key name="focus-wrapping" type="b">
+      <default>true</default>
+    </key>
+    <key name="tab-bar-height" type="i">
+      <default>20</default>
+    </key>
+    <key name="resize-step" type="i">
+      <default>30</default>
+    </key>
+    <key name="terminal-command" type="s">
+      <default>''</default>
+    </key>
+    <key name="workspace-count" type="i">
+      <range min="1" max="36"/>
+      <default>3</default>
+    </key>
+    <key name="focus-on-hover" type="b">
+      <default>false</default>
+    </key>
+    <key name="excluded-apps" type="as">
+      <default>[]</default>
+    </key>
+    <key name="saved-settings" type="s">
+      <default>''</default>
+    </key>
+    <key name="tatami-focus-left" type="as">
+      <default>['&lt;Super&gt;h', '&lt;Super&gt;Left']</default>
+    </key>
+    <key name="tatami-move-left" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;h', '&lt;Super&gt;&lt;Shift&gt;Left']</default>
+    </key>
+    <key name="tatami-focus-down" type="as">
+      <default>['&lt;Super&gt;j', '&lt;Super&gt;Down']</default>
+    </key>
+    <key name="tatami-move-down" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;j', '&lt;Super&gt;&lt;Shift&gt;Down']</default>
+    </key>
+    <key name="tatami-focus-up" type="as">
+      <default>['&lt;Super&gt;k', '&lt;Super&gt;Up']</default>
+    </key>
+    <key name="tatami-move-up" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;k', '&lt;Super&gt;&lt;Shift&gt;Up']</default>
+    </key>
+    <key name="tatami-focus-right" type="as">
+      <default>['&lt;Super&gt;l', '&lt;Super&gt;Right']</default>
+    </key>
+    <key name="tatami-move-right" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;l', '&lt;Super&gt;&lt;Shift&gt;Right']</default>
+    </key>
+    <key name="tatami-workspace-1" type="as">
+      <default>['&lt;Super&gt;1']</default>
+    </key>
+    <key name="tatami-send-to-workspace-1" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;1']</default>
+    </key>
+    <key name="tatami-workspace-2" type="as">
+      <default>['&lt;Super&gt;2']</default>
+    </key>
+    <key name="tatami-send-to-workspace-2" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;2']</default>
+    </key>
+    <key name="tatami-workspace-3" type="as">
+      <default>['&lt;Super&gt;3']</default>
+    </key>
+    <key name="tatami-send-to-workspace-3" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;3']</default>
+    </key>
+    <key name="tatami-workspace-4" type="as">
+      <default>['&lt;Super&gt;4']</default>
+    </key>
+    <key name="tatami-send-to-workspace-4" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;4']</default>
+    </key>
+    <key name="tatami-workspace-5" type="as">
+      <default>['&lt;Super&gt;5']</default>
+    </key>
+    <key name="tatami-send-to-workspace-5" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;5']</default>
+    </key>
+    <key name="tatami-workspace-6" type="as">
+      <default>['&lt;Super&gt;6']</default>
+    </key>
+    <key name="tatami-send-to-workspace-6" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;6']</default>
+    </key>
+    <key name="tatami-workspace-7" type="as">
+      <default>['&lt;Super&gt;7']</default>
+    </key>
+    <key name="tatami-send-to-workspace-7" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;7']</default>
+    </key>
+    <key name="tatami-workspace-8" type="as">
+      <default>['&lt;Super&gt;8']</default>
+    </key>
+    <key name="tatami-send-to-workspace-8" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;8']</default>
+    </key>
+    <key name="tatami-workspace-9" type="as">
+      <default>['&lt;Super&gt;9']</default>
+    </key>
+    <key name="tatami-send-to-workspace-9" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;9']</default>
+    </key>
+    <key name="tatami-workspace-10" type="as">
+      <default>['&lt;Super&gt;0']</default>
+    </key>
+    <key name="tatami-send-to-workspace-10" type="as">
+      <default>['&lt;Super&gt;&lt;Shift&gt;0']</default>
+    </key>
+    <key name="tatami-terminal" type="as">
+      <default>['&lt;Super&gt;Return']</default>
+    </key>
+    <key name="tatami-launcher" type="as">
+      <default>['&lt;Super&gt;d']</default>
+    </key>
+    <key name="tatami-split-horizontal" type="as">
+      <default>['&lt;Super&gt;b']</default>
+    </key>
+    <key name="tatami-split-vertical" type="as">
+      <default>['&lt;Super&gt;v']</default>
+    </key>
+    <key name="tatami-layout-stacked" type="as">
+      <default>['&lt;Super&gt;s']</default>
+    </key>
+    <key name="tatami-layout-tabbed" type="as">
+      <default>['&lt;Super&gt;w']</default>
+    </key>
+    <key name="tatami-layout-toggle-split" type="as">
+      <default>['&lt;Super&gt;e']</default>
+    </key>
+    <key name="tatami-fullscreen" type="as">
+      <default>['&lt;Super&gt;f']</default>
+    </key>
+    <key name="tatami-floating-toggle" type="as">
+      <default>['&lt;Super&gt;t']</default>
+    </key>
+    <key name="tatami-focus-parent" type="as">
+      <default>['&lt;Super&gt;a']</default>
+    </key>
+    <key name="tatami-resize-mode" type="as">
+      <default>['&lt;Super&gt;r']</default>
+    </key>
+    <key name="tatami-resize-shrink-width" type="as">
+      <default>['h', 'Left']</default>
+    </key>
+    <key name="tatami-resize-grow-height" type="as">
+      <default>['j', 'Down']</default>
+    </key>
+    <key name="tatami-resize-shrink-height" type="as">
+      <default>['k', 'Up']</default>
+    </key>
+    <key name="tatami-resize-grow-width" type="as">
+      <default>['l', 'Right']</default>
+    </key>
+    <key name="tatami-resize-exit" type="as">
+      <default>['Return', 'Escape']</default>
+    </key>
+  </schema>
+</schemalist>
