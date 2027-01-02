@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 
-import type {Id, Rect} from '../src/tree.js';
-import {Wm} from '../src/wm.js';
+import type {Id, Rect} from '../src/layout/types.js';
+import {Wm} from '../src/layout/wm.js';
 
 const AREA: Rect = {x: 0, y: 0, w: 1200, h: 800};
 const KEY = '0:0';
@@ -125,4 +125,48 @@ test('floating windows are not tiled', () => {
     const wm = setup(2);
     assert.equal(wm.toggleFloating(2), true);
     assert.equal(arrange(wm).windows.length, 1);
+});
+
+test('a hidden window keeps its place and size', () => {
+    const wm = setup(3);
+    wm.resize(2, true, 100, AREA, 0);
+    const before = rect(wm, 2);
+    wm.setHidden(2, true);
+    assert.equal(arrange(wm).windows.length, 2);
+    wm.resize(1, true, 50, AREA, 0);
+    wm.resize(1, true, -50, AREA, 0);
+    wm.setHidden(2, false);
+    assert.deepEqual(rect(wm, 2).map(Math.round), before);
+});
+
+test('focus and move skip hidden windows', () => {
+    const wm = setup(3);
+    wm.setHidden(2, true);
+    assert.equal(wm.focusDir(1, 'right', false), 3);
+    assert.equal(wm.moveDir(3, 'left'), true);
+    assert.deepEqual(rect(wm, 3), [0, 0, 600, 800]);
+});
+
+test('hidden tabs are not listed', () => {
+    const wm = setup(2);
+    wm.setLayout(KEY, 'tabbed');
+    wm.setHidden(2, true);
+    const {tabs, windows} = arrange(wm);
+    assert.deepEqual(tabs.map(t => [t.id, t.active]), [[1, true]]);
+    assert.equal(windows[0].visible, true);
+});
+
+test('a floating first window still orients the monitor', () => {
+    const wm = new Wm();
+    wm.add(KEY, 1, true, true);
+    wm.toggleFloating(1);
+    add(wm, 2);
+    assert.equal(rect(wm, 2)[2], 1200);
+});
+
+test('retain forgets closed windows', () => {
+    const wm = setup(3);
+    wm.retain(new Set([1, 3]));
+    assert.equal(wm.keyOf(2), null);
+    assert.equal(arrange(wm).windows.length, 2);
 });

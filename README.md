@@ -2,9 +2,7 @@
 
 Tiled windows for GNOME.
 
-[![Tatami](docs/demo.gif)](docs/demo.mp4)
-
-[Watch the demo video](docs/demo.mp4)
+![Tatami](docs/demo.gif)
 
 ## Install
 
@@ -29,6 +27,16 @@ make install
 # log out and back in (GNOME on Wayland only finds new extensions at login)
 make enable
 ```
+
+## Project layout
+
+| Path          | Contents                                           |
+| ------------- | -------------------------------------------------- |
+| `src/layout/` | the tiling tree and geometry, independent of GNOME |
+| `src/shell/`  | windows, key bindings, tab bars and GNOME settings |
+| `src/prefs/`  | the pages of the preferences window                |
+| `extension/`  | metadata, stylesheet and settings schema           |
+| `tests/`      | tests of the layout logic                          |
 
 ## Default keys
 

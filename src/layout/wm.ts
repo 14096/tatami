@@ -1,47 +1,64 @@
-import {
-  Tree,
-  isForward,
-  type Arrangement,
-  type Direction,
-  type Id,
-  type Layout,
-  type Rect,
-} from "./tree.js";
+import { Tree, isForward } from "./tree.js";
+import type { Arrangement, Direction, Id, Layout, Rect } from "./types.js";
 
 export type Key = string;
 
 class Space {
-  tree = new Tree();
+  tree: Tree;
   floating: Id[] = [];
+
+  constructor(hidden: ReadonlySet<Id>) {
+    this.tree = new Tree(hidden);
+  }
 }
 
 export class Wm {
   private spaces = new Map<Key, Space>();
+  private hidden = new Set<Id>();
 
   private space(key: Key): Space {
     let space = this.spaces.get(key);
     if (!space) {
-      space = new Space();
+      space = new Space(this.hidden);
       this.spaces.set(key, space);
     }
     return space;
   }
 
   private spaceOf(id: Id): Space | undefined {
-    return [...this.spaces.values()].find(
-      (s) => s.tree.contains(id) || s.floating.includes(id),
-    );
+    const key = this.keyOf(id);
+    return key === null ? undefined : this.spaces.get(key);
+  }
+
+  keyOf(id: Id): Key | null {
+    for (const [key, s] of this.spaces)
+      if (s.tree.contains(id) || s.floating.includes(id)) return key;
+    return null;
+  }
+
+  isFloating(id: Id): boolean {
+    return this.spaceOf(id)?.floating.includes(id) ?? false;
+  }
+
+  // A hidden window keeps its place but takes no room.
+  setHidden(id: Id, hidden: boolean): void {
+    if (hidden) this.hidden.add(id);
+    else this.hidden.delete(id);
+  }
+
+  retain(ids: ReadonlySet<Id>): void {
+    for (const space of [...this.spaces.values()]) {
+      const known = [...space.tree.ids(), ...space.floating];
+      for (const id of known) if (!ids.has(id)) this.remove(id);
+    }
   }
 
   add(key: Key, id: Id, floating: boolean, portrait: boolean): void {
     this.detach(id);
     const space = this.space(key);
-    if (floating) {
-      space.floating.push(id);
-    } else {
-      space.tree.orient(portrait);
-      space.tree.insert(id);
-    }
+    space.tree.orient(portrait);
+    if (floating) space.floating.push(id);
+    else space.tree.insert(id);
   }
 
   detach(id: Id): void {
@@ -57,6 +74,7 @@ export class Wm {
 
   remove(id: Id): void {
     this.detach(id);
+    this.hidden.delete(id);
   }
 
   focus(id: Id): void {
@@ -72,9 +90,12 @@ export class Wm {
     if (!space) return null;
     if (space.floating.includes(id)) {
       const { floating } = space;
-      if (!wrap || floating.length < 2) return null;
-      if (isForward(dir)) floating.push(floating.shift()!);
-      else floating.unshift(floating.pop()!);
+      const shown = floating.filter((w) => !this.hidden.has(w));
+      if (!wrap || shown.length < 2) return null;
+      do {
+        if (isForward(dir)) floating.push(floating.shift()!);
+        else floating.unshift(floating.pop()!);
+      } while (this.hidden.has(floating[floating.length - 1]));
       return floating[floating.length - 1];
     }
     space.tree.focus(id);

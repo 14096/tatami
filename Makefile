@@ -23,7 +23,7 @@ build: node_modules
 	mkdir -p $(DIST)
 	cp -r extension/. $(DIST)
 	cp LICENSE $(DIST)
-	cp build/src/*.js $(DIST)
+	cp -r build/src/. $(DIST)
 	glib-compile-schemas --strict $(DIST)/schemas
 
 test: node_modules
@@ -33,6 +33,7 @@ check: node_modules
 	npm run check
 
 pack: build
+	rm -f dist/$(UUID).shell-extension.zip
 	cd $(DIST) && zip -qr ../$(UUID).shell-extension.zip .
 
 install: build

@@ -4,7 +4,8 @@ import { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import * as QuickSettings from "resource:///org/gnome/shell/ui/quickSettings.js";
 
-import { Tiler } from "./tiler.js";
+import { Wm } from "./layout/wm.js";
+import { Tiler } from "./shell/tiler.js";
 
 const ICON = "view-grid-symbolic";
 
@@ -32,6 +33,8 @@ export default class TatamiExtension extends Extension {
   private _settings: Gio.Settings | null = null;
   private _indicator: QuickSettings.SystemIndicator | null = null;
   private _tiler: Tiler | null = null;
+  // Kept across disable(), which GNOME calls whenever the screen locks.
+  private _wm = new Wm();
 
   enable() {
     this._settings = this.getSettings();
@@ -59,7 +62,7 @@ export default class TatamiExtension extends Extension {
   private _update() {
     const active = this._settings!.get_boolean("tiling-enabled");
     if (active && !this._tiler) {
-      this._tiler = new Tiler(this);
+      this._tiler = new Tiler(this, this._wm);
       this._tiler.enable();
     } else if (!active && this._tiler) {
       this._tiler.disable();

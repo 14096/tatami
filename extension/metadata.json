@@ -4,6 +4,6 @@
   "description": "Tiled windows for GNOME",
   "shell-version": ["51"],
   "settings-schema": "org.gnome.shell.extensions.tatami",
-  "version-name": "0.1.1",
+  "version-name": "0.1.2",
   "url": "https://github.com/14096/tatami"
 }
